@@ -7,8 +7,8 @@ package.domain = com.Mengfanhua
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,ttf,json,txt
 source.include_patterns = fonts/*
-# 测试和 CI 配置不需要打进 APK
-source.exclude_dirs = tests, bin, .git, .github
+# 测试/CI/网页版不需要打进 APK
+source.exclude_dirs = tests, bin, .git, .github, web
 
 version = 1.3.1
 

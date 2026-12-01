@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>sw-check</title></head>
+<body>
+<pre id="r">running</pre>
+<script>
+var out = [];
+function log(s) { out.push(s); document.getElementById("r").textContent = out.join("\n"); }
+
+// 1) manifest 能不能取到并解析
+fetch("/manifest.json").then(function (r) {
+  log("manifest: HTTP " + r.status);
+  return r.json();
+}).then(function (m) {
+  log("manifest name: " + m.name);
+  log("manifest icons: " + m.icons.length + " 个");
+}).catch(function (e) { log("manifest 失败: " + e.message); });
+
+// 2) service worker 能不能注册
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").then(function (reg) {
+    log("SW 注册成功 scope=" + reg.scope);
+    return navigator.serviceWorker.ready;
+  }).then(function () {
+    log("SW ready");
+  }).catch(function (e) {
+    log("SW 失败: " + e.name + " " + e.message);
+  });
+} else {
+  log("此浏览器不支持 serviceWorker");
+}
+
+// 3) 图标是否存在
+["/icons/icon-192.png", "/icons/apple-touch-icon.png"].forEach(function (p) {
+  fetch(p, { method: "HEAD" }).then(function (r) {
+    log(p + " -> HTTP " + r.status);
+  }).catch(function (e) { log(p + " 失败"); });
+});
+
+setTimeout(function () { log("=== 完成 ==="); document.title = "done"; }, 1500);
+</script>
+</body></html>

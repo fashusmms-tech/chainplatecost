@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="链板报价">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<title>链板报价 · 成本计算器</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 主界面 ============ -->
+  <section id="screen-main" class="screen active">
+    <header class="appbar">
+      <div class="grow">
+        <h1>链板报价</h1>
+        <p>链板 · 链条 · 穿杆　一件到底</p>
+      </div>
+      <button class="icon-btn" id="btn-settings" title="设置" aria-label="设置">⚙</button>
+    </header>
+    <div class="scroll" id="main-scroll">
+      <div id="card-material"></div>
+      <div id="card-size"></div>
+      <div id="card-acc"></div>
+      <p class="footnote">数据只存在本机浏览器里，不会上传。</p>
+    </div>
+    <footer class="bottombar">
+      <div class="preview">
+        <span class="k">每米价格</span>
+        <span class="v" id="preview">—</span>
+      </div>
+      <button class="cta" id="btn-calc">计 算</button>
+    </footer>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section id="screen-result" class="screen">
+    <header class="appbar">
+      <button class="icon-btn" id="btn-result-back" aria-label="返回">‹</button>
+      <div class="grow center">
+        <h1>报价结果</h1>
+        <p id="result-sub">—</p>
+      </div>
+      <span class="icon-btn ghost"></span>
+    </header>
+    <div class="scroll" id="result-body"></div>
+    <footer class="bottombar">
+      <button class="cta ghost-cta" id="btn-copy">复制明细</button>
+      <button class="cta" id="btn-result-back2">返回修改</button>
+    </footer>
+  </section>
+
+  <!-- ============ 设置 ============ -->
+  <section id="screen-settings" class="screen">
+    <header class="appbar">
+      <button class="icon-btn" id="btn-settings-back" aria-label="返回">‹</button>
+      <div class="grow center">
+        <h1>设置</h1>
+        <p>常数与公式 · 改完点保存</p>
+      </div>
+      <button class="text-btn" id="btn-save">保存</button>
+    </header>
+    <nav class="tabs" id="settings-tabs"></nav>
+    <div class="scroll" id="settings-body"></div>
+    <footer class="bottombar">
+      <button class="cta ghost-cta" id="btn-reset">恢复默认</button>
+      <button class="cta" id="btn-save2">保存并返回</button>
+    </footer>
+  </section>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+<script>
+  // 注册 service worker：iPhone「添加到主屏幕」后可离线打开。
+  // file:// 双击打开时跳过（浏览器不允许 file 协议注册）。
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () { });
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>shot</title>
+<style>html,body{margin:0;padding:0;background:#0a0d11;overflow:hidden}iframe{border:0;display:block}</style>
+</head><body>
+<iframe id="f" src="/index.html" width="420" height="900"></iframe>
+<script>
+var f = document.getElementById("f");
+var q = location.search;
+f.addEventListener("load", function () {
+  setTimeout(function () {
+    var d = f.contentDocument;
+    if (q.indexOf("result") >= 0) d.querySelector("#btn-calc").click();
+    else if (q.indexOf("settings") >= 0) d.querySelector("#btn-settings").click();
+    else if (q.indexOf("formula") >= 0) {
+      d.querySelector("#btn-settings").click();
+      setTimeout(function () {
+        var tabs = d.querySelectorAll(".tab");
+        tabs[tabs.length - 1].click();
+      }, 120);
+    }
+  }, 300);
+});
+</script>
+</body></html>

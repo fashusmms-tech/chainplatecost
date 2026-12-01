@@ -1,0 +1,48 @@
+name: Deploy Web (GitHub Pages)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 校验计算引擎（118 条黄金用例）
+        # 网页版算错价格是致命的，所以发布前先跑一遍与 Python 的对齐检查
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+        continue-on-error: false
+      - run: node web/tests/verify.js
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload web/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
